@@ -25,3 +25,6 @@ GitHub Pages hosts the static frontends, not the Python CLIs. Optional AI integr
 
 ## Disclosure
 Independent educational demos use fictional financial and infrastructure data. No confidential employer data, live brokerage orders, or real investment recommendations.
+
+## Visual design
+The website uses a consistent independent enterprise-style theme with IBM Plex Sans (SIL Open Font License), accessible blue/gray color tokens, and Lucide line icons (ISC/MIT; license files in assets/licenses). The interface is a personal portfolio and does not represent an official IBM product. The slideshow images retain their original presentation design.
