@@ -1,0 +1,1 @@
+provider,sku,region,currency,os,architecture,vcpu,physical_cores,memory_gib,gpu_model,gpu_count,gpu_memory_gib,local_storage_gib,purchase_option,term_months,hourly_rate,upfront_fee,monthly_hours,storage_cost,network_cost,source_url,observed_date,confidence,notes

@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Compute Strategy Lab illustrative API
+  version: 0.1.0
+  description: Proposed design only. No deployed endpoint.
+paths:
+  /v1/models/reservation/evaluate:
+    post:
+      summary: Evaluate synthetic reservation economics
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [on_demand, discount, usage]
+              properties:
+                on_demand: {type: number, minimum: 0, exclusiveMinimum: true}
+                discount: {type: number, minimum: 0, maximum: 1}
+                usage: {type: number, minimum: 0, maximum: 1}
+                hours: {type: number, minimum: 0, exclusiveMinimum: true, default: 730}
+      responses:
+        '200':
+          description: Model output
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  on_demand_monthly: {type: number}
+                  committed_monthly: {type: number}
+                  commitment_savings: {type: number}
+                  break_even_utilization: {type: number}
+        '400': {description: Malformed request}
+        '422': {description: Invalid model input}
+        '429': {description: Rate limited}
