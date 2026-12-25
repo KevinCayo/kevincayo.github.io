@@ -18,6 +18,7 @@ Upload the *contents* of this archive to the repository root, not the ZIP or an 
 
 ## Run tests locally
 ```sh
+(cd assets && node tests/test_theme.js)
 (cd product-management && python -m unittest discover -s tests -v && node tests/test_lab.js)
 (cd ai-fintech && python -m unittest discover -s tests -v && node tests/test_browser.js)
 ```
@@ -28,3 +29,8 @@ Independent educational demos use fictional financial and infrastructure data. N
 
 ## Visual design
 The website uses a consistent independent enterprise-style theme with IBM Plex Sans (SIL Open Font License), accessible blue/gray color tokens, and Lucide line icons (ISC/MIT; license files in assets/licenses). The interface is a personal portfolio and does not represent an official IBM product. The slideshow images retain their original presentation design.
+
+## Appearance themes
+All portfolio pages support Light, Dark, and System appearance from the selector in the navigation bar. System follows the device's `prefers-color-scheme` setting; the selected preference is saved as `kc-appearance` in `localStorage` and shared across the portfolio pages and browser sessions. The early-loading `assets/theme.js` applies the saved setting before the page styles render, and `assets/theme.css` owns the shared color tokens and theme-specific component styles.
+
+To maintain the appearance system, update shared colors in `assets/theme.css` and keep `assets/theme.js` included before page stylesheets on every HTML page. Check the homepage, portfolio sections, interactive labs, documentation, and slideshow in Light, Dark, and System modes after changing shared components.
